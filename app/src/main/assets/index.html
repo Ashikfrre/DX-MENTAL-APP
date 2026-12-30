@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>DX MENTAL</title>
+<style>
+:root{--bg:#020b07;--panel:#071b12;--line:#075b35;--green:#00f58a;--muted:#619879;--white:#d9f7e5}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,sans-serif;background-image:linear-gradient(#06351c33 1px,transparent 1px),linear-gradient(90deg,#06351c33 1px,transparent 1px);background-size:38px 38px}
+header{background:#11c900;color:#001d09;padding:25px 20px 22px;font-size:22px;font-weight:700}
+main{padding:16px;max-width:900px;margin:auto}.hero{border:1px solid var(--line);border-radius:24px;padding:22px 16px;margin:8px 0 20px;background:linear-gradient(110deg,#062b19,#03110b);display:flex;align-items:center;gap:14px;box-shadow:0 0 22px #00f58a18}
+.logo{width:72px;height:72px;border:3px solid var(--green);border-radius:20px;display:grid;place-items:center;font-weight:900;color:var(--green);font-size:19px;box-shadow:0 0 15px #00f58a55}.hero h1{font-size:19px;letter-spacing:2px;margin:0 0 8px;color:#aaffd0}.hero p{font-size:10px;letter-spacing:2px;color:var(--green);margin:5px 0}
+.links,.stats,.filters{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0}.btn,.filter{border:1px solid var(--line);background:#06170f;color:#7bc69b;border-radius:15px;padding:12px 14px;font-weight:bold}.btn:active,.filter.active{background:var(--green);color:#001b0d}.stats{display:grid;grid-template-columns:repeat(3,1fr)}.stat,.notice,.section{background:#06160f;border:1px solid var(--line);border-radius:16px;padding:14px;text-align:center}.stat strong{display:block;color:var(--green);font-size:24px}.stat small{color:var(--muted);letter-spacing:2px;font-size:9px}.notice{border-color:#9b7000;background:#211707;color:#ffd56c;text-align:left;margin:16px 0}.search{width:100%;padding:16px;border:1px solid var(--line);border-radius:16px;background:#04130b;color:white;font-size:15px;outline:none}.section{margin-top:22px;text-align:left;padding:16px}.section h2{color:var(--green);letter-spacing:3px;font-size:17px}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card{background:#081811;border:1px solid #06492b;border-radius:16px;padding:13px}.region{font-size:10px;color:var(--green);letter-spacing:2px}.card h3{font-size:16px;min-height:38px}.card p{font-size:11px;color:var(--muted)}.card button{width:100%;margin:4px 0;padding:11px;border-radius:11px;border:1px solid var(--line);background:#061c11;color:var(--green);font-weight:bold}.card .fav{width:48%;color:#ffd15a}.card .share{width:48%}footer{text-align:center;color:#3e8963;font-size:10px;letter-spacing:2px;padding:20px}
+@media(max-width:520px){.cards{grid-template-columns:1fr}.hero h1{font-size:15px}.stats{gap:6px}.stat{padding:10px 3px}}
+</style></head><body>
+<header>DX MENTAL</header><main>
+<div class="hero"><div class="logo">DX<br>DM</div><div><h1>DX MENTAL CYBER HUB</h1><p>⚡ OFFICIAL REPORT RESOURCE CENTER</p><p>◆ SAFE • SECURE • INFORMATIVE</p></div></div>
+<div class="links"><button class="btn" onclick="about()">ⓘ ABOUT</button><button class="btn" onclick="showFav()">♥ FAVORITES</button><button class="btn" onclick="shareApp()">↗ SHARE APP</button></div>
+<div class="notice">⚠️ <b>সতর্কতা</b><br>শুধু নিজের বা বৈধভাবে রিপোর্ট করার অধিকার আছে এমন কনটেন্ট/অ্যাকাউন্ট রিপোর্ট করুন। কোনো গণ-রিপোর্ট বা অপব্যবহারের সুবিধা নেই।</div>
+<div class="stats"><div class="stat"><strong id="platformCount">6</strong><small>PLATFORMS</small></div><div class="stat"><strong id="favCount">0</strong><small>FAVORITES</small></div><div class="stat"><strong>6</strong><small>CATEGORIES</small></div></div>
+<input id="search" class="search" placeholder="⌕ Search platforms or report resources..." oninput="render()">
+<div class="filters" id="filters"></div><div id="content"></div>
+<footer>◆ DX MENTAL • OFFICIAL LINKS ONLY</footer></main>
+<script>
+const data=[
+{name:"Facebook",icon:"f",items:[["Report a profile","https://www.facebook.com/help/"],["Report a Page","https://www.facebook.com/help/"],["Hacked account help","https://www.facebook.com/hacked"]]},
+{name:"Instagram",icon:"◎",items:[["Report content or account","https://help.instagram.com/"],["Hacked account help","https://www.instagram.com/hacked/"],["Privacy help","https://help.instagram.com/"]]},
+{name:"TikTok",icon:"♪",items:[["Report a problem","https://support.tiktok.com/"],["Safety Center","https://www.tiktok.com/safety/"],["Account help","https://support.tiktok.com/en/log-in-troubleshoot"]]},
+{name:"YouTube",icon:"▶",items:[["Report inappropriate content","https://support.google.com/youtube/answer/2802027"],["Privacy complaint","https://support.google.com/youtube/answer/142443"],["Help Center","https://support.google.com/youtube/"]]},
+{name:"WhatsApp",icon:"◉",items:[["Contact support","https://www.whatsapp.com/contact/"],["Safety tips","https://www.whatsapp.com/safety/"],["Help Center","https://faq.whatsapp.com/"]]},
+{name:"Telegram",icon:"➤",items:[["Telegram FAQ","https://telegram.org/faq"],["Report abuse information","https://telegram.org/faq#q-how-do-i-report-illegal-content-on-telegram"],["Support","https://telegram.org/support"]]}
+];
+let active="ALL",favorites=JSON.parse(localStorage.getItem("dxFav")||"[]"),favOnly=false;
+const filters=["ALL",...data.map(x=>x.name.toUpperCase())];
+document.getElementById("filters").innerHTML=filters.map(x=>`<button class="filter ${x==="ALL"?"active":""}" onclick="setFilter('${x}',this)">${x}</button>`).join("");
+function setFilter(x,b){active=x;favOnly=false;document.querySelectorAll(".filter").forEach(e=>e.classList.remove("active"));b.classList.add("active");render()}
+function render(){let q=document.getElementById("search").value.toLowerCase();let arr=data.filter(d=>(active==="ALL"||d.name.toUpperCase()===active)&&(!favOnly||d.items.some(i=>favorites.includes(i[1])))&&(d.name.toLowerCase().includes(q)||d.items.some(i=>i[0].toLowerCase().includes(q))));document.getElementById("content").innerHTML=arr.map(d=>{let its=d.items.filter(i=>(!favOnly||favorites.includes(i[1]))&&(d.name.toLowerCase().includes(q)||i[0].toLowerCase().includes(q)));return its.length?`<section class="section"><h2>${d.icon} ${d.name.toUpperCase()}</h2><div class="cards">${its.map(i=>`<article class="card"><span class="region">◆ OFFICIAL RESOURCE</span><h3>${i[0]}</h3><p>${d.name} Help / Support</p><button onclick="openLink('${i[1]}')">↗ OPEN RESOURCE</button><button class="fav" onclick="toggleFav('${i[1]}')">${favorites.includes(i[1])?"★ SAVED":"♡ FAVORITE"}</button><button class="share" onclick="copyLink('${i[1]}')">▣ COPY LINK</button></article>`).join("")}</div></section>`:""}).join("")||'<p style="color:#70a88a;text-align:center">কোনো ফলাফল পাওয়া যায়নি।</p>';document.getElementById("favCount").textContent=favorites.length;document.getElementById("platformCount").textContent=data.length}
+function openLink(u){location.href=u}function toggleFav(u){favorites=favorites.includes(u)?favorites.filter(x=>x!==u):[...favorites,u];localStorage.setItem("dxFav",JSON.stringify(favorites));render()}
+function copyLink(u){if(window.Android)Android.copy(u);else navigator.clipboard.writeText(u)}function showFav(){favOnly=true;active="ALL";document.querySelectorAll(".filter").forEach(e=>e.classList.remove("active"));render()}
+function shareApp(){if(window.Android)Android.share("DX MENTAL - Official report resource hub");else alert("DX MENTAL")}
+function about(){alert("DX MENTAL\nOfficial platform help and reporting resources. Use responsibly.")}
+render();
+</script></body></html>

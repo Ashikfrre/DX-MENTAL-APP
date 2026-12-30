@@ -1,0 +1,38 @@
+DX MENTAL — Termux + GitHub Actions setup
+
+1) Download DX_MENTAL_APP_Termux_Project.zip to Android Downloads.
+2) In Termux run:
+   termux-setup-storage
+   pkg update -y
+   pkg install unzip git gh -y
+   mkdir -p ~/DX_MENTAL_WORK
+   unzip -o ~/storage/downloads/DX_MENTAL_APP_Termux_Project.zip -d ~/DX_MENTAL_WORK
+   cd ~/DX_MENTAL_WORK/DX_MENTAL_APP
+
+3) Sign in to GitHub from Termux:
+   gh auth login
+   Choose GitHub.com, HTTPS, and authenticate in browser.
+
+4) Connect this project to your existing repository:
+   git init
+   git add .
+   git commit -m "DX MENTAL APP"
+   git branch -M main
+   git remote add origin https://github.com/Ashikfrre/DX-MENTAL-APP.git
+   git push -u origin main
+
+   If it says remote origin already exists:
+   git remote set-url origin https://github.com/Ashikfrre/DX-MENTAL-APP.git
+   git push -u origin main
+
+5) Build APK:
+   Open https://github.com/Ashikfrre/DX-MENTAL-APP/actions
+   Open "Build DX MENTAL APK" and wait for it to finish.
+   Download artifact "DX-MENTAL-APK" from the completed run.
+   Extract it and install app-debug.apk on Android.
+
+Important:
+- Keep project in ~/DX_MENTAL_WORK, not in shared Downloads. This avoids Git's
+  Android shared-storage ownership warning.
+- This workflow builds a debug APK. Play Store publishing needs a signed release.
+- The app is an official resource directory; it does not automate mass reports.
